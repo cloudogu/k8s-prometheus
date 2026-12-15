@@ -26,7 +26,7 @@ RUN go build -mod=vendor -o target/storageresize cmd/storageresize/main.go
 FROM gcr.io/distroless/static:nonroot
 LABEL maintainer="hello@cloudogu.com" \
       NAME="k8s-prometheus-tools" \
-      VERSION="87.5.1-3"
+      VERSION="87.5.1-4"
 
 WORKDIR /
 COPY --from=builder /workspace/target/auth .
