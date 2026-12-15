@@ -66,6 +66,19 @@ spec:
                     storage: 8Gi
           retention: 20d
 ```
+### Prometheus Operator CRDs disabled by default
+
+The `k8s-prometheus` component uses the Prometheus Operator under the hood. This operator introduces its own CRDs,
+including the `ServiceMonitor` resource. This resource allows for the integration of custom metric endpoints,
+a feature utilized by some of our components.
+
+For components that require Prometheus CRDs to be installed, those CRDs must be present in the cluster. Since
+the Component Operator cannot guarantee this — and because we primarily install our components using the `ecosystem-core` chart —
+we have decided to disable the Prometheus CRDs by default for the `k8s-prometheus` component. In the Ecosystem Core chart,
+the Prometheus CRDs are installed separately.
+
+If you wish to install the `k8s-prometheus` component without the `ecosystem-core` chart, you can enable the Prometheus CRDs
+by setting `kube-prometheus-stack.crds.enabled: true`.
 
 ### Storage & Retention
 Prometheus stores all metrics in the volume of the associated StatefulSet.

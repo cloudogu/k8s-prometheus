@@ -108,7 +108,7 @@ node('docker') {
                         // If it happens nevertheless, this setting should be set via valuesYamlOverwrite.
                         // With this option disabled the node-exporter won't be able to collect all data, so it should
                         // not be the default setting. See here: https://github.com/prometheus-operator/kube-prometheus/discussions/790#discussioncomment-964581
-                        k3d.helm("install ${repositoryName} ${helmChartDir} --set kube-prometheus-stack.prometheus-node-exporter.hostRootFsMount.enabled=false")
+                        k3d.helm("install ${repositoryName} ${helmChartDir} --set kube-prometheus-stack.prometheus-node-exporter.hostRootFsMount.enabled=false --set kube-prometheus-stack.crds.enabled=true")
                     }
 
                     stage('Test k8s-prometheus') {

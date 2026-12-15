@@ -67,6 +67,20 @@ spec:
           retention: 20d
 ```
 
+### Prometheus-Operator CRDs standardmäßig deaktiviert
+
+Die `k8s-prometheus`-Komponente benutzt im Hintergrund den Prometheus-Operator. Dieser bringt eigene CRDs mit, darunter
+die `ServiceMonitor` Ressource. Diese Ressource ermöglicht das Einbinden benutzerdefinierter Metrik-Endpunkte –
+eine Funktion, die von einigen unserer Komponenten genutzt wird.
+
+Damit Komponenten, die die Prometheus CRDs benötigen, installiert werden können, müssen diese CRDs im Cluster
+vorhanden sein. Da der Component-Operator das nicht sicherstellen kann und wir unsere Komponenten vorrängig mithilfe
+des Ecosystem-Core-Charts installieren, haben wir beschlossen, die Prometheus-CRDs für die `k8s-prometheus`-Komponente
+standardmäßig zu deaktivieren. Im Ecosystem-Core-Chart werden die Prometheus-CRDs separat installiert.
+
+Möchte man die `k8s-prometheus`-Komponente ohne das Ecosystem-Core-Chart installieren, aktiviert man die Prometheus-CRDs
+mit `kube-prometheus-stack.crds.enabled: true`.
+
 ### Storage & Retention
 Prometheus speichert alle Metriken im Volume des zugehörigen StatefulSet. 
 Die Größe des Volumes kann in den values unter `kube-prometheus-stack.prometheus.promtheusSpec.storageSpec` angegeben werden (siehe [Beispiel oben](#example-valuesyamloverwrite)).
